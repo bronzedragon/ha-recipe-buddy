@@ -1,0 +1,16 @@
+configuration:
+  grocy_base_url:
+    name: "Grocy base URL"
+    description: "Direct URL to Grocy, for example http://192.168.1.10:9192"
+  grocy_api_key:
+    name: "Grocy API key"
+    description: "API key generated in Grocy"
+  nextauth_secret:
+    name: "Authentication secret"
+    description: "Persistent random secret generated with openssl rand -base64 32"
+  external_url:
+    name: "Recipe Buddy external URL"
+    description: "Exact browser-visible URL, for example http://192.168.1.10:3005"
+network:
+  3000/tcp: "Recipe Buddy web interface"
+
