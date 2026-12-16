@@ -9,7 +9,7 @@ Confirmed upstream issues:
 - ingredient-table.tsx replaces the selected unit with the product stock unit when a product is chosen.
 - Unit and product comboboxes require Grocy data and user selection.
 
-The new dependency-free helper parses quantities and recognizes explicit units, preserves original source text, flags ambiguity and provides unique exact product/unit suggestions. No unit conversion or database writes are performed. The helper is not yet connected to the production UI.
+The new dependency-free helper parses quantities and recognizes explicit units, preserves original source text, flags ambiguity and provides unique exact product/unit suggestions. No unit conversion or database writes are performed. The helper is now connected to a candidate UI source overlay in recipe_buddy/patches. The feature branch builds it from pinned upstream source; main is unchanged. Full build and deployment validation are pending.
 
 Recipe convention: any ingredient containing the phrase "to taste" is assigned
 quantity 1 and unit Dash, including when an explicit quantity is also present.
@@ -18,7 +18,7 @@ ingredient name. Resolve the unit against a unique existing Grocy Dash/Dashes
 record; if unavailable or ambiguous, leave it unselected for review. This
 convention is not a physical conversion.
 
-Run: node --test development/ingredient-review/ingredient-parser.test.mjs
+Run: node --test recipe_buddy/patches/ingredient-parser.test.mjs
 
 Integration acceptance:
 1. Use parsed quantities in recipeForm defaults, keep raw scraped text; do not infer a number for ranges or unquantified ingredients except the explicit to-taste convention.
