@@ -16,6 +16,17 @@ export function parseIngredient(raw) {
   let text = original.trim().replace(/\u2044/g,'/').replace(/[\u00a0\u202f]/g,' ');
   text = text.replace(/[¼½¾⅐⅑⅒⅓⅔⅕⅖⅗⅘⅙⅚⅛⅜⅝⅞]/g,(c,i,s)=> (/\d/.test(s[i-1]??'')?' ':'')+fractions[c]);
   const result = {original, amount:null, unit:null, name:text, review:null};
+  // "To taste" is a user-defined recipe convention, not a measured conversion.
+  if (/\bto\s+taste\b/i.test(text)) {
+    const cleaned = text.replace(/\(\s*to\s+taste\s*\)|\bto\s+taste\b/gi, ' ')
+      .replace(/\s+/g, ' ').replace(/^[\s,;:–—-]+|[\s,;:–—.-]+$/g, '');
+    const base = parseIngredient(cleaned);
+    result.amount = 1;
+    result.unit = 'dash';
+    result.name = base.name;
+    result.review = result.name ? null : 'Ingredient name requires review';
+    return result;
+  }
   const m = numberToken.exec(text);
   if (!m) {result.review='Quantity requires review';return result;}
   const tail = text.slice(m[0].length).trim();
