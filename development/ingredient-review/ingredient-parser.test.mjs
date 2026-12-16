@@ -1,0 +1,10 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {parseIngredient,suggestUnit,suggestProduct} from './ingredient-parser.mjs';
+const cases=[['1/2 cup milk',.5,'cup','milk'],['1 1/2 cups oats',1.5,'cup','oats'],['1½ cups oats',1.5,'cup','oats'],['¼ teaspoon salt',.25,'teaspoon','salt'],['0.75 tsp salt',.75,'teaspoon','salt'],['.5 tsp salt',.5,'teaspoon','salt'],['250g flour',250,'gram','flour'],['2 fl oz milk',2,'fluid ounce','milk'],['2 eggs',2,null,'eggs']];
+for(const [raw,amount,unit,name] of cases) test(raw,()=>{const r=parseIngredient(raw);assert.equal(r.amount,amount);assert.equal(r.unit,unit);assert.equal(r.name,name);assert.equal(r.original,raw);});
+for(const raw of ['1-2 cups flour','1 to 2 cups flour','salt to taste','1/0 cup milk','0 cups milk','1,5 cups flour']) test('review '+raw,()=>{const r=parseIngredient(raw);assert.equal(r.amount,null);assert.ok(r.review);});
+test('package ambiguity',()=>assert.ok(parseIngredient('2 cans tomatoes').review));
+test('unique unit match',()=>assert.equal(suggestUnit(parseIngredient('½ cup milk'),[{id:1,name:'Cups'}]),'1'));
+test('duplicate unit names need review',()=>assert.equal(suggestUnit(parseIngredient('½ cup milk'),[{id:1,name:'Cup'},{id:2,name:'Cups'}]),null));
+test('exact product only',()=>{const r=parseIngredient('½ cup milk');assert.equal(suggestProduct(r,[{id:2,name:'Milk'}]),'2');assert.equal(suggestProduct(r,[{id:3,name:'Whole Milk'}]),null);});
