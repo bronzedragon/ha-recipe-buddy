@@ -1,5 +1,5 @@
 name: "Recipe Buddy"
-version: "2.0.8-1"
+version: "2.0.8-2"
 slug: "recipe_buddy"
 description: "Import recipes from websites into Grocy"
 url: "https://github.com/georgegebbett/recipe-buddy"
@@ -21,9 +21,11 @@ options:
   grocy_api_key: ""
   nextauth_secret: ""
   external_url: ""
+  listen_mode: auto
 schema:
   grocy_base_url: str
   grocy_api_key: password
   nextauth_secret: password
   external_url: str
+  listen_mode: list(auto|ipv4|dual_stack)
 

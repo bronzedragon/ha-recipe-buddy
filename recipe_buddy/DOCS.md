@@ -45,6 +45,22 @@ http://192.168.1.10:3005
 If you later put Recipe Buddy behind HTTPS or a reverse proxy, change this
 option to the final browser-visible URL.
 
+### `listen_mode`
+
+Controls the web server listener. The default, `auto`, tests IPv4 and IPv6
+loopback connectivity on a temporary wildcard socket and prefers dual-stack,
+falling back to IPv4 if unavailable.
+
+- `auto`: prefer dual-stack and fall back to IPv4.
+- `ipv4`: listen on 0.0.0.0 only.
+- `dual_stack`: require dual-stack support or fail startup with a clear error.
+
+On native IPv6 Docker networks, an IPv4-only listener can cause connection
+resets when the Open Web UI button uses a hostname that resolves to IPv6.
+Use the default mode unless troubleshooting. The external URL remains the
+canonical browser-visible authentication URL; keep it consistent with the
+address used for sign-in.
+
 ## Data
 
 Recipe Buddy's SQLite database is stored at `/data/sqlite.db`, which is

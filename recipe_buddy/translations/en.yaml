@@ -11,6 +11,9 @@ configuration:
   external_url:
     name: "Recipe Buddy external URL"
     description: "Exact browser-visible URL, for example http://192.168.1.10:3005"
+  listen_mode:
+    name: "Web server listening mode"
+    description: "Auto prefers IPv4 and IPv6 with IPv4 fallback. Select ipv4 or dual_stack to override."
 network:
   3000/tcp: "Recipe Buddy web interface"
 
