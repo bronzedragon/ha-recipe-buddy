@@ -7,6 +7,9 @@
 - Suggest uniquely matching Grocy products and quantity units.
 - Preserve recipe units when changing products; warn on stock-unit mismatch.
 - Require a positive amount, selected product and selected unit before importing.
+- Capture recipe images from structured metadata or social image metadata; resolve relative and signed image URLs.
+- Allow reviewing or changing the picture URL before import; validate and store the actual image file in Grocy.
+- Append a clickable original recipe URL as the final instruction line, including previously scraped recipes.
 - Build the modified editor from pinned upstream source; full build and deployment pending.
 
 ## 2.0.8-2

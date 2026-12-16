@@ -19,3 +19,7 @@ It retains the upstream runtime, startup wrapper, and /data/sqlite.db path.
 The source overlay and parser are provided under the upstream GPL v3 license.
 Full build, TypeScript check and Home Assistant/Safari acceptance are required
 before merging to main.
+
+## Recipe picture and source link
+
+The scraper prefers Recipe JSON-LD image fields (string, array, URL or contentUrl object) and falls back to Open Graph/Twitter image metadata. The editor shows the picture URL and a link to review it; it can be replaced or cleared. Import downloads the picture with a 20-second timeout and 10 MB limit, identifies JPEG/PNG/WebP/GIF by file signature, checks the Grocy file upload response, and assigns picture_file_name. Failed image transfer stops the import before creating a recipe. The source link is appended as the final HTML paragraph both at scrape time and on import using the stored original recipe URL; repeated application is idempotent. No schema migration is needed. Full container and live Grocy image acceptance remain pending.

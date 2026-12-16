@@ -41,7 +41,7 @@ export const CreateRecipeInGrocyCommandSchema = z.object({
   recipeName: z.string().trim().min(1),
   ingredients: IngredientSchema.array(),
   method: z.string().optional(),
-  imageUrl: z.string().url().optional(),
+  imageUrl: z.union([z.string().url().refine((value) => /^https?:\/\//i.test(value), "Use an HTTP or HTTPS image URL"), z.literal("").transform(() => undefined)]).optional(),
   servings: numberLikeToNumberAtLeastOne.optional(),
 })
 

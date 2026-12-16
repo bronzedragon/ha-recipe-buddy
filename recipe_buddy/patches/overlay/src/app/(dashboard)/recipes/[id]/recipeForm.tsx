@@ -26,6 +26,7 @@ import { IngredientTable } from "~/components/ingredient-table"
 import { RecipeTitleInput } from "~/components/recipe-title-input"
 import { parseIngredient, suggestProduct, suggestUnit } from "~/lib/ingredient-parser.mjs"
 import type { CatalogEntry } from "~/lib/ingredient-parser.mjs"
+import { appendOriginalRecipe } from "~/lib/recipe-media.mjs"
 
 type RecipeFormProps = {
   recipeId: number
@@ -86,7 +87,7 @@ function RecipeFormInner({
         }
       }),
       recipeName: recipe.name,
-      method: recipe.steps ?? undefined,
+      method: appendOriginalRecipe(recipe.steps, recipe.url),
       imageUrl: recipe.imageUrl ?? undefined,
       recipeBuddyRecipeId: recipe.id,
       servings: recipe.servings ?? undefined,
@@ -130,6 +131,23 @@ function RecipeFormInner({
             name="servings"
             control={form.control}
           />
+          <FormField
+            name="imageUrl"
+            control={form.control}
+            render={({ field }) => (
+              <FormItem>
+                <FormLabel>Recipe picture URL</FormLabel>
+                <FormControl>
+                  <Input type="url" {...field} value={field.value ?? ""} onChange={(event) => field.onChange(event.target.value)} placeholder="No recipe picture found" />
+                </FormControl>
+                <FormMessage />
+                <p className="text-xs text-muted-foreground">The picture will be downloaded and stored in Grocy. Clear the URL to import without a picture.</p>
+                {field.value && /^https?:\/\//i.test(field.value) && (
+                  <a href={field.value} target="_blank" rel="noreferrer" className="text-sm underline">View selected picture</a>
+                )}
+              </FormItem>
+            )}
+          />
           <Link
             href={recipe.url}
             className="pl-1 text-lg text-muted-foreground"
@@ -137,6 +155,7 @@ function RecipeFormInner({
           >
             View Original
           </Link>
+          <p className="text-xs text-muted-foreground">The original recipe link is included as the last line of the imported instructions.</p>
         </div>
         <div className="flex flex-col gap-2">
           {catalogError && (
