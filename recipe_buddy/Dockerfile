@@ -1,7 +1,8 @@
 ARG BUILD_VERSION
 ARG BUILD_ARCH
 
-FROM ghcr.io/georgegebbett/recipe-buddy:v2.0.8
+ARG UPSTREAM_IMAGE=ghcr.io/georgegebbett/recipe-buddy:v2.0.8
+FROM ${UPSTREAM_IMAGE}
 
 ARG BUILD_VERSION
 ARG BUILD_ARCH
